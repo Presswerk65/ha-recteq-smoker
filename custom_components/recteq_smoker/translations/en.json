@@ -1,0 +1,126 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up recteq smoker",
+        "description": "The local connection needs the local key of the smoker. The smoker has to be plugged in and connected to Wi-Fi.",
+        "menu_options": {
+          "cloud": "Read the local key with your recteq account",
+          "connect": "Enter the local key yourself"
+        }
+      },
+      "cloud": {
+        "title": "Log in to recteq",
+        "description": "The credentials of the recteq app are used once and not stored. Searching the network afterwards takes up to 20 seconds. {details}",
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "region": "Data center",
+          "country_code": "Country calling code of the account"
+        },
+        "data_description": {
+          "country_code": "Leave empty for automatic, otherwise e.g. 1 or 41."
+        }
+      },
+      "pick": {
+        "title": "Choose a device",
+        "data": { "device_id": "Device" }
+      },
+      "connect": {
+        "title": "Connection to the smoker",
+        "data": {
+          "host": "IP address",
+          "device_id": "Device ID",
+          "local_key": "Local key"
+        },
+        "data_description": {
+          "host": "Preferably fixed in your router (DHCP reservation)."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the connection",
+        "description": "Pairing the smoker again in the recteq app creates a new local key.",
+        "data": { "host": "IP address", "local_key": "Local key" }
+      }
+    },
+    "error": {
+      "cloud": "The recteq cloud rejected the request.",
+      "no_devices": "No device with a local key was found in the account.",
+      "key_length": "The local key must be exactly 16 characters long.",
+      "cannot_connect": "No smoker answers at this address.",
+      "key_rejected": "The smoker answers, but not usefully. Check device ID and local key and close the recteq app completely.",
+      "unknown_model": "This model is not recognized. The datapoints are in the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This smoker is already set up.",
+      "reauth_successful": "The connection was updated.",
+      "reconfigure_successful": "The connection was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Corrections",
+        "description": "Only change this if values are shown incorrectly. Choose °C or °F for display with the entity \"Temperature unit\".",
+        "data": {
+          "device_unit": "Unit in which the smoker delivers its values",
+          "layout": "Datapoint layout"
+        }
+      }
+    }
+  },
+  "selector": {
+    "region": { "options": { "auto": "Automatic", "us": "USA", "eu": "Europe" } },
+    "layout": {
+      "options": {
+        "auto": "Automatic",
+        "new": "New (set point on 101)",
+        "legacy": "Old (set point on 102)"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "probe_a_above_target": { "name": "Probe A above target" },
+      "probe_b_above_target": { "name": "Probe B above target" },
+      "power_failure": { "name": "Power failure" },
+      "ignite_failure": { "name": "Ignition failure" },
+      "rtd_failure": { "name": "Temperature sensor failure" },
+      "low_deviation": { "name": "Temperature too low" },
+      "high_deviation": { "name": "Temperature too high" }
+    },
+    "number": {
+      "probe_a_target": { "name": "Probe A target" },
+      "probe_b_target": { "name": "Probe B target" },
+      "feed_rate": { "name": "Minimum feed rate" },
+      "calibration": { "name": "Temperature correction" },
+      "float_range": { "name": "Tolerance range" }
+    },
+    "select": { "display_unit": { "name": "Temperature unit" } },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "off": "Off",
+          "offline": "Not reachable",
+          "ready": "Ready",
+          "igniting": "Igniting",
+          "heating": "Heating",
+          "at_temperature": "Temperature reached",
+          "recovering": "Reheating",
+          "cooling": "Cooling down",
+          "shutting_down": "Shutting down",
+          "error": "Error"
+        }
+      },
+      "grill_temperature": { "name": "Grill" },
+      "grill_setpoint": { "name": "Grill set point" },
+      "probe_a": { "name": "Probe A" },
+      "probe_b": { "name": "Probe B" }
+    }
+  },
+  "exceptions": {
+    "write_failed": { "message": "The smoker did not accept the command: {error}" },
+    "key_rejected": { "message": "The smoker no longer accepts the local key." }
+  }
+}

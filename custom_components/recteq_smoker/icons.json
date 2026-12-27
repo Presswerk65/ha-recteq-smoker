@@ -1,0 +1,36 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "probe_a_above_target": { "default": "mdi:thermometer", "state": { "on": "mdi:thermometer-alert" } },
+      "probe_b_above_target": { "default": "mdi:thermometer", "state": { "on": "mdi:thermometer-alert" } }
+    },
+    "climate": { "smoker": { "default": "mdi:grill" } },
+    "number": {
+      "probe_a_target": { "default": "mdi:thermometer-check" },
+      "probe_b_target": { "default": "mdi:thermometer-check" },
+      "feed_rate": { "default": "mdi:screw-lag" },
+      "calibration": { "default": "mdi:thermometer-plus" },
+      "float_range": { "default": "mdi:arrow-expand-vertical" }
+    },
+    "select": { "display_unit": { "default": "mdi:temperature-celsius" } },
+    "sensor": {
+      "status": {
+        "default": "mdi:grill",
+        "state": {
+          "off": "mdi:power-plug-off",
+          "offline": "mdi:lan-disconnect",
+          "ready": "mdi:power-standby",
+          "igniting": "mdi:fire-alert",
+          "heating": "mdi:fire",
+          "at_temperature": "mdi:check-circle",
+          "recovering": "mdi:thermometer-chevron-up",
+          "cooling": "mdi:thermometer-chevron-down",
+          "shutting_down": "mdi:fan",
+          "error": "mdi:alert"
+        }
+      },
+      "probe_a": { "default": "mdi:thermometer-probe" },
+      "probe_b": { "default": "mdi:thermometer-probe" }
+    }
+  }
+}

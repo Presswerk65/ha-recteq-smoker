@@ -1,0 +1,126 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "recteq Smoker einrichten",
+        "description": "Für die lokale Verbindung braucht es den Local Key des Smokers. Der Smoker muss am Strom und im WLAN sein.",
+        "menu_options": {
+          "cloud": "Local Key mit recteq-Konto auslesen",
+          "connect": "Local Key selbst eingeben"
+        }
+      },
+      "cloud": {
+        "title": "Anmeldung bei recteq",
+        "description": "Die Zugangsdaten der recteq-App werden einmalig verwendet und nicht gespeichert. Die Suche im Netzwerk dauert danach bis zu 20 Sekunden. {details}",
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort",
+          "region": "Rechenzentrum",
+          "country_code": "Ländervorwahl des Kontos"
+        },
+        "data_description": {
+          "country_code": "Leer lassen für automatisch, sonst z. B. 1 oder 41."
+        }
+      },
+      "pick": {
+        "title": "Gerät wählen",
+        "data": { "device_id": "Gerät" }
+      },
+      "connect": {
+        "title": "Verbindung zum Smoker",
+        "data": {
+          "host": "IP-Adresse",
+          "device_id": "Device ID",
+          "local_key": "Local Key"
+        },
+        "data_description": {
+          "host": "Am besten im Router fest vergeben (DHCP-Reservierung)."
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "description": "Nach einem neuen Pairing in der recteq-App gilt ein neuer Local Key.",
+        "data": { "host": "IP-Adresse", "local_key": "Local Key" }
+      }
+    },
+    "error": {
+      "cloud": "Die recteq-Cloud hat die Anfrage abgelehnt.",
+      "no_devices": "Im Konto wurde kein Gerät mit Local Key gefunden.",
+      "key_length": "Der Local Key muss genau 16 Zeichen lang sein.",
+      "cannot_connect": "Unter dieser Adresse antwortet kein Smoker.",
+      "key_rejected": "Der Smoker antwortet, aber nicht verwertbar. Device ID und Local Key prüfen und die recteq-App ganz schliessen.",
+      "unknown_model": "Dieses Modell wird nicht erkannt. Die gelesenen Datenpunkte stehen im Home-Assistant-Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieser Smoker ist bereits eingerichtet.",
+      "reauth_successful": "Die Verbindung wurde aktualisiert.",
+      "reconfigure_successful": "Die Verbindung wurde aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Korrekturen",
+        "description": "Nur ändern, wenn Werte falsch angezeigt werden. °C oder °F für die Anzeige wählst du über die Entität «Temperatureinheit».",
+        "data": {
+          "device_unit": "Einheit, in der der Smoker seine Werte liefert",
+          "layout": "Registerbelegung"
+        }
+      }
+    }
+  },
+  "selector": {
+    "region": { "options": { "auto": "Automatisch", "us": "USA", "eu": "Europa" } },
+    "layout": {
+      "options": {
+        "auto": "Automatisch",
+        "new": "Neu (Solltemperatur auf 101)",
+        "legacy": "Alt (Solltemperatur auf 102)"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "probe_a_above_target": { "name": "Probe A Sollwert überschritten" },
+      "probe_b_above_target": { "name": "Probe B Sollwert überschritten" },
+      "power_failure": { "name": "Fehler Stromausfall" },
+      "ignite_failure": { "name": "Fehler Zündung" },
+      "rtd_failure": { "name": "Fehler Temperaturfühler" },
+      "low_deviation": { "name": "Untertemperatur" },
+      "high_deviation": { "name": "Übertemperatur" }
+    },
+    "number": {
+      "probe_a_target": { "name": "Probe A Sollwert" },
+      "probe_b_target": { "name": "Probe B Sollwert" },
+      "feed_rate": { "name": "Minimale Fördermenge" },
+      "calibration": { "name": "Temperaturkorrektur" },
+      "float_range": { "name": "Toleranzbereich" }
+    },
+    "select": { "display_unit": { "name": "Temperatureinheit" } },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "off": "Aus",
+          "offline": "Nicht erreichbar",
+          "ready": "Bereit",
+          "igniting": "Zünden",
+          "heating": "Heizen",
+          "at_temperature": "Temperatur erreicht",
+          "recovering": "Nachheizen",
+          "cooling": "Abkühlen",
+          "shutting_down": "Fährt herunter",
+          "error": "Fehler"
+        }
+      },
+      "grill_temperature": { "name": "Garraum" },
+      "grill_setpoint": { "name": "Garraum Sollwert" },
+      "probe_a": { "name": "Probe A" },
+      "probe_b": { "name": "Probe B" }
+    }
+  },
+  "exceptions": {
+    "write_failed": { "message": "Der Smoker hat den Befehl nicht angenommen: {error}" },
+    "key_rejected": { "message": "Der Smoker akzeptiert den Local Key nicht mehr." }
+  }
+}

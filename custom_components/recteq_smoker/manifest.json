@@ -1,0 +1,13 @@
+{
+  "domain": "recteq_smoker",
+  "name": "recteq Smoker",
+  "codeowners": ["@Presswerk65"],
+  "config_flow": true,
+  "documentation": "https://github.com/Presswerk65/ha-recteq-smoker",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Presswerk65/ha-recteq-smoker/issues",
+  "loggers": ["tinytuya"],
+  "requirements": ["tinytuya>=1.16.0"],
+  "version": "0.1.0"
+}
