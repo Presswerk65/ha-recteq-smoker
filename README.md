@@ -1,92 +1,94 @@
-# recteq Smoker für Home Assistant
+# recteq Smoker for Home Assistant
 
-Steuert einen recteq-Pelletsmoker (RT-590) **lokal im Netzwerk** und zeigt ihn als Thermostat an. Die Cloud wird höchstens einmal gebraucht, um den Local Key auszulesen.
+Controls a recteq pellet smoker (RT-590) **locally over your network** and shows it as a thermostat. The cloud is needed at most once, to read the local key.
 
-> Inoffizielles Projekt, nicht mit recteq oder Tuya verbunden.
+> Unofficial project, not affiliated with recteq or Tuya.
 
-## Achtung
+## Warning
 
-Über die Thermostat-Entität lässt sich der Smoker **einschalten und zünden**. Nur einschalten, wenn jemand dabei ist und der Smoker sicher steht. Sprachassistenten und Automationen, die alle Thermostate schalten, erreichen auch ihn.
+The thermostat entity can **switch on and ignite** the smoker. Only do so when someone is present and the smoker is in a safe place. Voice assistants and automations that control all thermostats reach the smoker too.
 
-Die Entitäten ersetzen kein Fleischthermometer und keine Aufsicht.
+The entities do not replace a meat thermometer or supervision.
 
 ## Installation
 
-1. HACS → ⋮ → **Benutzerdefinierte Repositories** → `https://github.com/Presswerk65/ha-recteq-smoker`, Typ **Integration**.
-2. **recteq Smoker** herunterladen und Home Assistant neu starten.
-3. **Einstellungen → Geräte & Dienste → Integration hinzufügen → recteq Smoker**.
-4. Local Key mit dem recteq-Konto auslesen oder selbst eingeben.
+1. HACS → ⋮ → **Custom repositories** → `https://github.com/Presswerk65/ha-recteq-smoker`, type **Integration**.
+2. Download **recteq Smoker** and restart Home Assistant.
+3. **Settings → Devices & services → Add integration → recteq Smoker**.
+4. Read the local key with your recteq account or enter it yourself.
 
-HACS unterstützt nur öffentliche Repositories. Ohne HACS: den Ordner `custom_components/recteq_smoker` in das Verzeichnis `config/custom_components` kopieren und neu starten.
+Without HACS: copy the folder `custom_components/recteq_smoker` to `config/custom_components` and restart.
 
-Der Smoker muss beim Einrichten am Strom und im WLAN sein. Gib ihm im Router eine feste IP-Adresse. Benötigt Home Assistant 2025.8 oder neuer.
+The smoker has to be plugged in and connected to Wi-Fi during setup. Give it a fixed IP address in your router. Requires Home Assistant 2025.8 or newer.
 
-## Entitäten
+## Entities
 
-| Entität | Typ | Bedeutung |
+| Entity | Type | Meaning |
 |---|---|---|
-| Smoker | Thermostat | Ein/Aus, Soll- und Isttemperatur, 180–500 °F in Schritten von 5 °F |
-| Status | Sensor | siehe unten |
-| Garraum, Garraum Sollwert | Sensor | dieselben Werte einzeln |
-| Probe A, Probe B | Sensor | Fleischthermometer |
-| Probe A/B Sollwert | Zahl | 0 = kein Sollwert, wird in Home Assistant gespeichert |
-| Probe A/B Sollwert überschritten | Binärsensor | an, wenn Sollwert > 0 und Istwert > Sollwert |
-| Temperatureinheit | Auswahl | °C oder °F für alle Temperaturen |
-| Minimale Fördermenge | Zahl | kleinste Pelletzufuhr in % |
-| Temperaturkorrektur | Zahl | Abgleich des Garraumfühlers |
-| Toleranzbereich | Zahl | nur neue Steuerung, Wirkung nicht dokumentiert |
-| Fehler Stromausfall, Zündung, Temperaturfühler | Binärsensor | Meldungen der Steuerung |
-| Unter-/Übertemperatur | Binärsensor | nur neue Steuerung |
+| Smoker | Climate | On/off, set point and actual temperature, 180–500 °F in steps of 5 °F |
+| Status | Sensor | see below |
+| Grill, Grill set point | Sensor | the same values as separate sensors |
+| Probe A, Probe B | Sensor | meat probes |
+| Probe A/B target | Number | 0 = no target, stored in Home Assistant |
+| Probe A/B above target | Binary sensor | on if the target is > 0 and the probe is above it |
+| Temperature unit | Select | °C or °F for all temperatures |
+| Minimum feed rate | Number | lowest pellet feed in % |
+| Temperature correction | Number | calibration of the grill sensor |
+| Tolerance range | Number | new controller only, effect not documented |
+| Power failure, Ignition failure, Temperature sensor failure | Binary sensor | faults reported by the controller |
+| Temperature too low/high | Binary sensor | new controller only |
+
+The entity names are available in English and German.
 
 ### Status
 
-| Status | Bedeutung |
+| Status | Meaning |
 |---|---|
-| Aus | keine Verbindung, war zuletzt ausgeschaltet (z. B. Stecker gezogen) |
-| Bereit | verbunden, ausgeschaltet |
-| Zünden | eingeschaltet, Temperatur noch nicht um 20 °F gestiegen (längstens 15 Minuten) |
-| Heizen | auf dem Weg zum Sollwert |
-| Temperatur erreicht | innerhalb von 10 °F, verlassen erst ab 25 °F Abweichung |
-| Nachheizen | war schon auf Temperatur und ist abgefallen, z. B. Deckel offen oder Pellets leer |
-| Abkühlen | eingeschaltet, aber heisser als der Sollwert |
-| Fährt herunter | ausgeschaltet, Garraum noch über 120 °F |
-| Fehler | die Steuerung meldet einen Fehler |
-| Nicht erreichbar | Verbindung verloren, während der Smoker lief, oder Zustand unbekannt |
+| Off | no connection, was switched off before (e.g. unplugged) |
+| Ready | connected, switched off |
+| Igniting | switched on, temperature has not risen by 20 °F yet (15 minutes at most) |
+| Heating | on the way to the set point |
+| Temperature reached | within 10 °F, only left again beyond 25 °F |
+| Reheating | was at temperature and dropped, e.g. lid open or out of pellets |
+| Cooling down | switched on, but hotter than the set point |
+| Shutting down | switched off, grill still above 120 °F |
+| Error | the controller reports a fault |
+| Not reachable | connection lost while the smoker was running, or state unknown |
 
-Zünden, Nachheizen, Abkühlen usw. sind aus Temperaturverlauf und Sollwert berechnet, der Smoker meldet sie nicht selbst.
+Igniting, reheating, cooling down and so on are calculated from the temperature curve and the set point. The smoker does not report them itself.
 
-### °C und °F
+### °C and °F
 
-Die Auswahl **Temperatureinheit** stellt alle Temperaturen um. Beim Thermostat gibt es eine Einschränkung: Home Assistant beschriftet Thermostate immer mit der Einheit des Systems. Bei einem System in °C und Auswahl °F stehen dort die richtigen °F-Zahlen, aber mit «°C» dahinter. `climate.set_temperature` erwartet dann ebenfalls °F. Das Attribut `display_unit` nennt die tatsächliche Einheit. Die Sensoren sind immer richtig beschriftet.
+The select **Temperature unit** switches all temperatures. The thermostat has one limitation: Home Assistant always labels thermostats with the unit of the system. If your system uses °C and you select °F, the thermostat shows the correct °F numbers, but labelled "°C". `climate.set_temperature` then expects °F as well. The attribute `display_unit` holds the actual unit. The sensors are always labelled correctly.
 
-## Wenn Werte nicht stimmen
+## If values are wrong
 
-Es gibt zwei Steuerungen mit unterschiedlicher Registerbelegung, die Integration erkennt sie selbst:
+There are two controllers with different datapoints. The integration detects them itself:
 
-| | Neu | Alt |
+| | New | Old |
 |---|---|---|
-| Ein/Aus | 1 oder 2 | 1 |
-| Sollwert / Istwert | 101 / 102 | 102 / 103 |
-| Minimale Fördermenge | 103 | 104 |
+| On/off | 1 or 2 | 1 |
+| Set point / actual | 101 / 102 | 102 / 103 |
+| Minimum feed rate | 103 | 104 |
 | Probe A / B | 104 / 105 | 105 / 106 |
-| Temperaturkorrektur | 106 | 107 |
-| Fehler | 108–110 | 109–111 |
+| Temperature correction | 106 | 107 |
+| Faults | 108–110 | 109–111 |
 
-Unter **Konfigurieren** lassen sich die Belegung und die Einheit, in der der Smoker liefert, von Hand setzen. Die Rohwerte stehen in **Diagnose herunterladen** (ohne Local Key).
+**Configure** lets you set the layout and the unit delivered by the smoker manually. **Download diagnostics** contains the raw values (without the local key).
 
-- **Immer wieder nicht erreichbar:** recteq-App ganz schliessen, der Smoker erlaubt oft nur eine lokale Verbindung.
-- **Sollwert springt zurück:** Ausgeschaltet ignoriert die Steuerung neue Sollwerte. Zuerst einschalten.
-- **Local Key ungültig:** Nach einem neuen Pairing gilt ein neuer Key. Home Assistant fragt dann danach.
+- **Frequently not reachable:** close the recteq app completely, the smoker often allows only one local connection.
+- **Set point jumps back:** the controller ignores new set points while it is switched off. Switch it on first.
+- **Local key invalid:** pairing the smoker again creates a new key. Home Assistant will then ask for it.
 
-## Entwicklung
+## Development
 
 ```bash
 pip install pytest-homeassistant-custom-component tinytuya
 python -m pytest
 ```
 
-## Quellen
+## Sources
 
-- Cloud-Anmeldung: [macsux/homeassistant-recteq](https://github.com/macsux/homeassistant-recteq) (MIT)
-- Register: [Datenmodell der RT-590](https://gist.github.com/iridris/cfca4b3c0d03974d722186bab7ba78db), [pdugas/recteq](https://github.com/pdugas/recteq), [LocalTuya-Tabelle](https://gist.github.com/goldbattle/319fc8fc0d5d7e4fb0c337e426aaa5e3)
-- Lokales Protokoll: [tinytuya](https://github.com/jasonacox/tinytuya)
+- Cloud login: [macsux/homeassistant-recteq](https://github.com/macsux/homeassistant-recteq) (MIT)
+- Datapoints: [data model of the RT-590](https://gist.github.com/iridris/cfca4b3c0d03974d722186bab7ba78db), [pdugas/recteq](https://github.com/pdugas/recteq), [LocalTuya table](https://gist.github.com/goldbattle/319fc8fc0d5d7e4fb0c337e426aaa5e3)
+- Local protocol: [tinytuya](https://github.com/jasonacox/tinytuya)
